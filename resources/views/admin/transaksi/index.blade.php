@@ -64,7 +64,7 @@
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="text-center py-5 text-muted">Belum ada laporan dari siswa.</td>
+                                <td colspan="8" class="text-center py-5 text-muted">Belum ada laporan dari siswa.</td>
                             </tr>
                         @endforelse
                     </tbody>

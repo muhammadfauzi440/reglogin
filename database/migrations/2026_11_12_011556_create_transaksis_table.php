@@ -13,13 +13,12 @@ return new class extends Migration
     {
         Schema::create('transaksis', function (Blueprint $table) {
             $table->id();
-            $table->unsignedBigInteger('user_id');
+            $table->foreignId('user_id')->constrained('users')->cascadeOnDelete();
+            $table->foreignId('category_id')->constrained('categories')->cascadeOnDelete();
             $table->string('transaction');
-            $table->string('category');
             $table->text('desc');
-            $table->string('photo');
+            $table->string('photo')->nullable();
             $table->enum('status', ['waiting', 'in_progress', 'done', 'rejected'])->default('waiting');
-            $table->text('response')->nullable();
             $table->timestamps();
         });
     }
