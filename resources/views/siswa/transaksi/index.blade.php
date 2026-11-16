@@ -42,7 +42,7 @@
                                     <td class="px-4 fw-medium">{{ $loop->iteration }}</td>
                                     <td class="text-nowrap">{{ $transaksi->created_at->format('d M Y') }}</td>
                                     <td class="fw-semibold">{{ $transaksi->transaction }}</td>
-                                    <td>{{ $transaksi->category }}</td>
+                                    <td class="text-warning">{{ $transaksi->category?->nama ?? '' }}</td>
                                     <td>{{ $transaksi->desc }}</td>
                                     <td>
                                         @if ($transaksi->photo)

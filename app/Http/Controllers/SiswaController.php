@@ -3,6 +3,8 @@
 namespace App\Http\Controllers;
 
 use App\Models\Transaksi;
+use App\Models\Category;
+use App\Models\Feedback;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
@@ -16,21 +18,22 @@ class SiswaController extends Controller
 
     public function index()
     {
-        $transaksis = Transaksi::where('user_id', Auth::id())->latest()->get();
+        $transaksis = Transaksi::with(['category', 'feedback'])->where('user_id', Auth::id())->latest()->get();
 
         return view('siswa.transaksi.index', compact('transaksis'));
     }
 
     public function create()
     {
-        return view('siswa.transaksi.create');
+        $categories = Category::all();
+        return view('siswa.transaksi.create', compact('categories'));
     }
 
     public function store(Request $request)
     {
         $validateData = $request->validate([
             'transaction' => 'required|string|max:255',
-            'category' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
             'desc' => 'required|string',
             'photo' => 'required|image|mimes:jpeg,png,jpg|max:2048'
         ]);
@@ -43,12 +46,11 @@ class SiswaController extends Controller
 
         Transaksi::create([
             'user_id' => Auth::id(),
+            'category_id' => $validateData['category_id'],
             'transaction' => $validateData['transaction'],
-            'category' => $validateData['category'],
             'desc' => $validateData['desc'],
             'photo' => $photo,
             'status' => 'waiting',
-            'response' => ''
         ]);
 
         return redirect()->route('siswa.transaksi.index')->with('success', 'Laporan berhasil dibuat');
@@ -61,7 +63,9 @@ class SiswaController extends Controller
             return redirect()->route('siswa.transaksi.index')->with('error', 'Laporan tidak bisa diedit karena sedang diproses');
         }
 
-        return view('siswa.transaksi.edit', compact('transaksi'));
+        $categories = Category::all();
+
+        return view('siswa.transaksi.edit', compact('transaksi', 'categories'));
     }
 
     public function update(Request $request, $id) {
@@ -73,7 +77,7 @@ class SiswaController extends Controller
 
         $validate = $request->validate([
             'transaction' => 'required|string|max:255',
-            'category' => 'required|string|max:255',
+            'category_id' => 'required|exists:categories,id',
             'desc' => 'required|string',
             'photo' => 'nullable|image|mimes:png,jpg,jpeg|max:2048'
         ]);
@@ -88,7 +92,7 @@ class SiswaController extends Controller
         }
         
         $transaksi->transaction = $validate['transaction'];
-        $transaksi->category = $validate['category'];
+        $transaksi->category_id = $validate['category_id'];
         $transaksi->desc = $validate['desc'];
         $transaksi->save();
 
@@ -97,7 +101,7 @@ class SiswaController extends Controller
 
     public function show($id)
     {
-        $transaksi = Transaksi::findOrFail($id);
+        $transaksi = Transaksi::with(['category', 'feedback'])->findOrFail($id);
 
         if($transaksi->user_id != Auth::id()) {
             abort(403, 'Akses ditolak');
@@ -113,16 +117,33 @@ class SiswaController extends Controller
             return redirect()->route('siswa.transaksi.index')->with('success', 'Laporan tidak dapat dihapus');
         }
 
-        if(Storage::disk('public')->exists($transaksi->photo)) {
+        if($transaksi->photo && Storage::disk('public')->exists($transaksi->photo)) {
             Storage::disk('public')->delete($transaksi->photo);
         }
 
         $transaksi->delete();
+
         return redirect()->route('siswa.transaksi.index')->with('success', 'Laporan berhasil dihapus');
     }
 
     public function feedbackIndex()
     {
-        return view('siswa.feedback.index');
+        $feedbacks = Feedback::with(['transaksi.category'])->where('user_id', Auth::id())->latest()->get();
+
+        return view('siswa.feedback.index', compact('feedbacks'));
+    }
+
+    public function feedbackUpdate(Request $request, $id) {
+        $feedback = Feedback::findOrFail($id);
+        
+        if($feedback->user_id != Auth::id()) {
+            abort(403, 'Akses ditolak');
+        }
+
+        $request->validate(['comment' => 'required|string']);
+
+        $feedback->update(['comment' => $request->comment]);
+
+        return redirect()->route('siswa.feedback.index')->with('success', 'Feedback berhasil dikirim');
     }
 }

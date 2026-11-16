@@ -21,7 +21,7 @@
                         </tr>
                         <tr>
                             <th>Kategori</th>
-                            <td>: {{ $transaksi->category }}</td>
+                            <td>: {{ $transaksi->category?->nama ?? '-' }}</td>
                         </tr>
                         <tr>
                             <th>Tanggal Lapor</th>

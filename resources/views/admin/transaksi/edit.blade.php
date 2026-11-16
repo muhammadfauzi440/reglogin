@@ -16,7 +16,7 @@
                 <div class="card-body">
                     <table class="table table-borderless">
                         <tr><th width="30%">Pelapor</th><td>: {{ $transaksi->user->name ?? 'Anonim' }}</td></tr>
-                        <tr><th>Kategori</th><td>: {{ $transaksi->category }}</td></tr>
+                        <tr><th>Kategori</th><td>: {{ $transaksi->category?->nama ?? '-' }}</td></tr>
                         <tr><th>Judul Laporan</th><td>: {{ $transaksi->transaction }}</td></tr>
                         <tr><th>Deskripsi</th><td>: {{ $transaksi->desc }}</td></tr>
                         <tr>

@@ -52,21 +52,17 @@
                         </div>
 
                         <div class="col-12">
-                            <label for="category" class="form-label fw-bold">
+                            <label for="category_id" class="form-label fw-bold">
                                 Kategori Sarana <span class="text-danger">*</span>
                             </label>
 
-                            <select class="form-select" id="category" name="category" required>
-                                <option value="" disabled selected>Pilih kategori</option>
-                                <option value="Fasilitas Kelas"
-                                    {{ old('category') == 'Fasilitas Kelas' ? 'selected' : '' }}>Fasilitas Kelas</option>
-                                <option value="Fasilitas Umum" {{ old('category') == 'Fasilitas Umum' ? 'selected' : '' }}>
-                                    Fasilitas Umum</option>
-                                <option value="Laboratorium / IT"
-                                    {{ old('category') == 'Laboratorium / IT' ? 'selected' : '' }}>Laboratorium / IT
-                                </option>
-                                <option value="Lainnya" {{ old('category') == 'Lainnya' ? 'selected' : '' }}>Lainnya
-                                </option>
+                            <select name="category_id" id="category_id" class="form-select" required>
+                                <option value="" disabled {{ old('category_id') ? '' : 'selected' }}>Pilih kategori</option>
+                                @foreach ($categories as $cat)
+                                    <option value="{{ $cat->id }}" {{ old('category_id') == $cat->id ? 'selected' : '' }}>
+                                        {{ $cat->nama }}
+                                    </option>
+                                @endforeach
                             </select>
                         </div>
 

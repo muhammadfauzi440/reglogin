@@ -23,6 +23,7 @@
                             <th class="py-3">Tanggal</th>
                             <th class="py-3">Pelapor</th>
                             <th class="py-3">Laporan</th>
+                            <th class="py-3">Kategori</th>
                             <th class="py-3">Deskripsi</th>
                             <th class="py-3">Bukti Foto</th>
                             <th class="py-3">Status</th>
@@ -36,6 +37,7 @@
                                 <td>{{ $transaksi->created_at->format('d M Y') }}</td>
                                 <td><span class="fw-semibold">{{ $transaksi->user->name ?? 'Anonim' }}</span></td>
                                 <td>{{ $transaksi->transaction }}</td>
+                                <td class="text-warning">{{ $transaksi->category?->nama ?? '-' }}</td>
                                 <td>{{ $transaksi->desc }}</td>
                                 <td>
                                     @if ($transaksi->photo)

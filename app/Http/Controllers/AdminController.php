@@ -23,14 +23,14 @@ class AdminController extends Controller
 
     public function index()
     {
-        $transaksis = Transaksi::with('user')->latest()->get();
+        $transaksis = Transaksi::with('category', 'user', 'feedback')->latest()->get();
 
         return view('admin.transaksi.index', compact('transaksis'));
     }
 
     public function show($id)
     {
-        $transaksi = Transaksi::findOrFail($id);
+        $transaksi = Transaksi::with(['category', 'user', 'feedback'])->findOrFail($id);
 
         return view('admin.transaksi.show', compact('transaksi'));
     }
