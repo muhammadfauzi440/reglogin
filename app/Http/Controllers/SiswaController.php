@@ -121,6 +121,7 @@ class SiswaController extends Controller
             Storage::disk('public')->delete($transaksi->photo);
         }
 
+        $transaksi->feedback()?->delete();
         $transaksi->delete();
 
         return redirect()->route('siswa.transaksi.index')->with('success', 'Laporan berhasil dihapus');
