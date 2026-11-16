@@ -129,7 +129,7 @@ class SiswaController extends Controller
 
     public function feedbackIndex()
     {
-        $feedbacks = Feedback::with(['transaksi.category'])->where('user_id', Auth::id())->latest()->get();
+            $feedbacks = Feedback::with(['transaksi.category'])->where('user_id', Auth::id())->latest()->get();
 
         return view('siswa.feedback.index', compact('feedbacks'));
     }

@@ -90,7 +90,7 @@
                                                     </div>
                                                     <div class="mb-3">
                                                         <label class="form-label fw-bold">Deskripsi</label>
-                                                        <textarea class="form-control" name="desc" rows="3" value="{{ $cat->desc }}"></textarea>
+                                                        <textarea class="form-control" name="desc" rows="3">{{ old('desc', $cat->desc) }}</textarea>
                                                     </div>
                                                     <div class="modal-footer">
                                                         <button type="button" class="btn btn-secondary"
