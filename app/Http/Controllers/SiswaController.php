@@ -59,7 +59,7 @@ class SiswaController extends Controller
     public function edit($id)
     {
         $transaksi = Transaksi::findOrFail($id);
-        if($transaksi->user_id != Auth::id() || $transaksi->status != 'waiting') {
+        if($transaksi->user_id !== Auth::id() || $transaksi->status !=='waiting') {
             return redirect()->route('siswa.transaksi.index')->with('error', 'Laporan tidak bisa diedit karena sedang diproses');
         }
 
@@ -71,7 +71,7 @@ class SiswaController extends Controller
     public function update(Request $request, $id) {
         $transaksi = Transaksi::findOrFail($id);
         
-        if($transaksi->user_id != Auth::id() || $transaksi->status != 'waiting') {
+        if($transaksi->user_id !== Auth::id() || $transaksi->status !== 'waiting') {
             return redirect()->route('siswa.transaksi.index')->with('error', 'Laporan tidak dapat diubah');
         }
 
@@ -103,7 +103,7 @@ class SiswaController extends Controller
     {
         $transaksi = Transaksi::with(['category', 'feedback'])->findOrFail($id);
 
-        if($transaksi->user_id != Auth::id()) {
+        if($transaksi->user_id !== Auth::id()) {
             abort(403, 'Akses ditolak');
         }
 
@@ -113,8 +113,8 @@ class SiswaController extends Controller
     public function destroy($id) {
         $transaksi = Transaksi::findOrFail($id);
 
-        if($transaksi->user_id != Auth::id() || $transaksi->status != 'waiting') {
-            return redirect()->route('siswa.transaksi.index')->with('success', 'Laporan tidak dapat dihapus');
+        if($transaksi->user_id !== Auth::id() || $transaksi->status !== 'waiting') {
+            return redirect()->route('siswa.transaksi.index')->with('error', 'Laporan tidak dapat dihapus');
         }
 
         if($transaksi->photo && Storage::disk('public')->exists($transaksi->photo)) {
@@ -136,7 +136,7 @@ class SiswaController extends Controller
     public function feedbackUpdate(Request $request, $id) {
         $feedback = Feedback::with('transaksi')->findOrFail($id);
         
-        if($feedback->user_id != Auth::id() && $feedback->transaksi?->user_id != Auth::id()) {
+        if($feedback->user_id !== Auth::id() && $feedback->transaksi?->user_id !== Auth::id()) {
             abort(403, 'Akses ditolak');
         }
 
