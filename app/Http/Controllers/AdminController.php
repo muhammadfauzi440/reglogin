@@ -2,10 +2,11 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Transaksi;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Storage;
+use App\Models\Transaksi;
+use App\Models\Category;
+use App\Models\Feedback;
 
 
 class AdminController extends Controller
@@ -69,12 +70,50 @@ class AdminController extends Controller
         return redirect()->route('admin.transaksi.index')->with('success', 'Data laporan berhasil dihapus');
     }
 
-    public function category()
+    public function categoryIndex()
     {
-        return view('admin.category.index');
+        $categories = Category::withCount('transaksis')->latest()->get();
+        return view('admin.category.index', compact('categories'));
     }
 
-    public function feedback()
+    public function categoryStore(Request $request) {
+        $request->validate([
+            'nama' => 'required|string|max:255|unique:categories,nama',
+            'desc' => 'nullable|string'
+        ]);
+
+        Category::create([
+            'nama' => $request->nama,
+            'desc' => $request->desc
+        ]);
+
+        return redirect()->route('admin.category.index')->with('success', 'Kategori berhasil ditambahkan');
+    }
+
+    public function categoryUpdate(Request $request, $id) {
+        $category = Category::findOrFail($id);
+
+        $request->validate([
+            'nama' => 'required|string|max:255|unique:categories,nama,' . $category->id,
+            'desc' => 'nullable|string'
+        ]);
+
+        $category->update([
+            'nama' => $request->nama,
+            'desc' => $request->desc,
+        ]);
+
+        return redirect()->route('admin.category.index')->with('success', 'Kategori berhasil diperbarui');
+    }
+
+    public function categoryDestroy($id) {
+        $category = Category::findOrFail($id);
+        $category->delete();
+
+        return redirect()->route('admin.category.index')->with('success', 'Kategori berhasil dihapus');
+    }
+
+    public function feedbackIndex()
     {
         return view('admin.feedback.index');
     }

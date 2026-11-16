@@ -121,7 +121,7 @@ class SiswaController extends Controller
         return redirect()->route('siswa.transaksi.index')->with('success', 'Laporan berhasil dihapus');
     }
 
-    public function feedback()
+    public function feedbackIndex()
     {
         return view('siswa.feedback.index');
     }

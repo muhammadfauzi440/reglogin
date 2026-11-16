@@ -25,8 +25,14 @@ Route::middleware(['auth', 'role:admin'])->group(function() {
         Route::get('/transaksi/{id}/edit', [AdminController::class, 'edit'])->name('admin.transaksi.edit');
         Route::put('/transaksi/{id}/', [AdminController::class, 'update'])->name('admin.transaksi.update');
         Route::delete('/transaksi/delete/{id}', [AdminController::class, 'destroy'])->name('admin.transaksi.destroy');
-        Route::get('/category', [AdminController::class, 'category'])->name('admin.category.index');
-        Route::get('/feedback', [AdminController::class, 'feedback'])->name('admin.feedback.index');
+
+        Route::get('/category', [AdminController::class, 'categoryIndex'])->name('admin.category.index');
+        Route::post('/category/create', [AdminController::class, 'categoryStore'])->name('admin.category.store');
+        Route::put('/category/{id}', [AdminController::class, 'categoryUpdate'])->name('admin.category.update');
+        Route::delete('/category/delete/{id}', [AdminController::class, 'categoryDestroy'])->name('admin.category.destroy');
+
+
+        Route::get('/feedback', [AdminController::class, 'feedbackIndex'])->name('admin.feedback.index');
     });
 });
 
@@ -40,6 +46,7 @@ Route::middleware(['auth', 'role:siswa'])->group(function() {
         Route::get('/transaksi/{id}', [SiswaController::class, 'show'])->name('siswa.transaksi.show');
         Route::get('/transaksi/{id}/edit', [SiswaController::class, 'edit'])->name('siswa.transaksi.edit');
         Route::put('/transaksi/{id}/', [SiswaController::class, 'update'])->name('siswa.transaksi.update');
-        Route::get('/feedback', [SiswaController::class, 'feedback'])->name('siswa.feedback.index');
+
+        Route::get('/feedback', [SiswaController::class, 'feedbackIndex'])->name('siswa.feedback.index');
     });
 });

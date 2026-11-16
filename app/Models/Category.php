@@ -14,7 +14,7 @@ class Category extends Model
         'desc'
     ];
 
-    public function transaksi() {
+    public function transaksis() {
         return $this->hasMany(Transaksi::class);
     }
 }
