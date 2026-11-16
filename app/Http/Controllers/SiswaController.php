@@ -143,7 +143,7 @@ class SiswaController extends Controller
         $request->validate(['comment' => 'required|string']);
 
         $feedback->update([
-            'user_ud' => Auth::user(),
+            'user_id' => Auth::user(),
             'comment' => $request->comment]);
 
         return redirect()->route('siswa.feedback.index')->with('success', 'Feedback berhasil dikirim');
