@@ -56,7 +56,7 @@
 
                         <div class="mb-4">
                             <label class="form-label fw-bold">Tanggapan Admin</label>
-                            <textarea class="form-control" name="response" rows="5" placeholder="Berikan penjelasan atau tanggapan terkait laporan ini...">{{ old('response', $transaksi->response) }}</textarea>
+                            <textarea class="form-control" name="response" rows="5" placeholder="Berikan penjelasan atau tanggapan terkait laporan ini...">{{ old('response', $transaksi->feedback?->response) }}</textarea>
                         </div>
 
                         <div class="d-grid">

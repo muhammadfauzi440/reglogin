@@ -134,15 +134,17 @@ class SiswaController extends Controller
     }
 
     public function feedbackUpdate(Request $request, $id) {
-        $feedback = Feedback::findOrFail($id);
+        $feedback = Feedback::with('transaksi')->findOrFail($id);
         
-        if($feedback->user_id != Auth::id()) {
+        if($feedback->user_id != Auth::id() && $feedback->transaksi?->user_id != Auth::id()) {
             abort(403, 'Akses ditolak');
         }
 
         $request->validate(['comment' => 'required|string']);
 
-        $feedback->update(['comment' => $request->comment]);
+        $feedback->update([
+            'user_ud' => Auth::user(),
+            'comment' => $request->comment]);
 
         return redirect()->route('siswa.feedback.index')->with('success', 'Feedback berhasil dikirim');
     }

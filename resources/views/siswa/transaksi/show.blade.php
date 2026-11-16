@@ -44,10 +44,20 @@
                         <tr>
                             <th>Tanggapan Admin</th>
                             <td>: 
-                                @if($transaksi->response == '')
+                                @if(empty($transaksi->feedback?->response))
                                     <em class="text-muted">Belum ada tanggapan.</em>
                                 @else
-                                    <span class="text-success fw-bold">{{ $transaksi->response }}</span>
+                                    <span class="text-success fw-bold">{{ $transaksi->feedback->response }}</span>
+                                @endif
+                            </td>
+                        </tr>
+                        <tr>
+                            <th>Feedback Anda</th>
+                            <td>: 
+                                @if(empty($transaksi->feedback?->comment))
+                                    <em class="text-muted">Belum ada feedback yang dikirim.</em>
+                                @else
+                                    <span>{{ $transaksi->feedback->comment }}</span>
                                 @endif
                             </td>
                         </tr>
@@ -55,7 +65,11 @@
                 </div>
                 <div class="col-md-5 text-center">
                     <p class="fw-bold mb-2">Foto Bukti:</p>
-                    <img src="{{ asset('storage/' . $transaksi->photo) }}" alt="Bukti Laporan" class="img-fluid rounded shadow-sm" style="max-height: 300px; object-fit: cover;">
+                    @if($transaksi->photo)
+                        <img src="{{ asset('storage/' . $transaksi->photo) }}" alt="Bukti Laporan" class="img-fluid rounded shadow-sm" style="max-height: 300px; object-fit: cover;">
+                    @else
+                        <em class="text-muted">Tidak ada foto bukti.</em>
+                    @endif
                 </div>
             </div>
         </div>

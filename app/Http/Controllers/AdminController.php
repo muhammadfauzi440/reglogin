@@ -37,7 +37,7 @@ class AdminController extends Controller
 
     public function edit($id)
     {
-        $transaksi = Transaksi::findOrFail($id);
+        $transaksi = Transaksi::with(['category', 'user', 'feedback'])->findOrFail($id);
 
         return view('admin.transaksi.edit', compact('transaksi'));
     }
@@ -52,8 +52,17 @@ class AdminController extends Controller
         ]);
 
         $transaksi->status = $validate['status'];
-        $transaksi->response = $validate['response'];
         $transaksi->save();
+
+        if($request->filled('response') || $transaksi->feedback) {
+            Feedback::updateOrCreate(
+                ['transaksi_id' => $transaksi->id],
+                [
+                    'user_id' => $transaksi->user_id,
+                    'response' => $validate['response']
+                ]
+            );
+        }
 
         return redirect()->route('admin.transaksi.index')->with('success', 'Status laporan berhasil diubah');
     }
@@ -115,6 +124,8 @@ class AdminController extends Controller
 
     public function feedbackIndex()
     {
-        return view('admin.feedback.index');
+        $feedbacks = Feedback::with('transaksi.category', 'transaksi.user', 'user')->latest()->get();
+
+        return view('admin.feedback.index', compact('feedbacks'));
     }
 }

@@ -10,8 +10,8 @@ class Feedback extends Model
     protected $table = 'feedback';
 
     protected $fillable = [
-        'user_id',
         'transaksi_id',
+        'user_id',
         'response',
         'comment'
     ];

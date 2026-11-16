@@ -48,5 +48,6 @@ Route::middleware(['auth', 'role:siswa'])->group(function() {
         Route::put('/transaksi/{id}/', [SiswaController::class, 'update'])->name('siswa.transaksi.update');
 
         Route::get('/feedback', [SiswaController::class, 'feedbackIndex'])->name('siswa.feedback.index');
+        Route::put('/feedback/{id}', [SiswaController::class, 'feedbackUpdate'])->name('siswa.feedback.update');
     });
 });
