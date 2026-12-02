@@ -87,7 +87,7 @@
                                 </div>
 
                                 <div class="cl-form-group">
-                                    <label for="nis">Kelas</label>
+                                    <label for="kelas">Kelas</label>
                                     <input
                                         type="text"
                                         class="cl-form-control"

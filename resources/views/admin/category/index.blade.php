@@ -131,7 +131,7 @@
                         </div>
                         <div class="mb-3">
                             <label class="form-label fw-bold">Deskripsi</label>
-                            <textarea type="text" class="form-control" name="desc" placeholder="Ketrangan singkat kategori (opsional)"
+                            <textarea type="text" class="form-control" name="desc" placeholder="Keterangan singkat kategori (opsional)"
                                 rows="3"></textarea>
                         </div>
                         <div class="modal-footer">
