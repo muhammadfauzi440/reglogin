@@ -21,11 +21,34 @@ class AdminController extends Controller
         return view('admin.dashboard', compact(['transaksiWait', 'transaksiProgress', 'transaksiDone', 'transaksiReject']));
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $transaksis = Transaksi::with('category', 'user', 'feedback')->latest()->get();
+        $categories = Category::all();
 
-        return view('admin.transaksi.index', compact('transaksis'));
+        $transaksis = Transaksi::with(['category', 'user', 'feedback'])
+        ->when($request->filled('search'), function($query) use ($request) {
+            $search = $request->search;
+
+            $query->where(function ($q) use ($search) {
+                $q->where('transaction', 'like', "%{$search}%")
+                ->orWhere('desc', 'like', "%{$search}%")
+                ->orWhereHas('user', function ($userQuery) use ($search) {
+                    $userQuery->where('name', 'like', "%{$search}%");
+                })
+                ->orWhereHas('category', function ($catQuery) use ($search) {
+                    $catQuery->where('nama', 'like', "%{$search}%");
+                });
+            });
+        })
+        ->when($request->filled('status'), function ($query) use ($request) {
+            $query->where('status', $request->status);
+        })
+        ->when($request->filled('category_id'), function ($query) use ($request) {
+            $query->where('category_id', $request->category_id);
+        })
+        ->latest()->get();
+
+        return view('admin.transaksi.index', compact('transaksis', 'categories'));
     }
 
     public function show($id)
@@ -75,6 +98,7 @@ class AdminController extends Controller
             Storage::disk('public')->delete($transaksi->photo);
         }
 
+        $transaksi->feedback()?->delete();
         $transaksi->delete();
         return redirect()->route('admin.transaksi.index')->with('success', 'Data laporan berhasil dihapus');
     }
