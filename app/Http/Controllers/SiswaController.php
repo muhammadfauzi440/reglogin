@@ -16,11 +16,31 @@ class SiswaController extends Controller
         return view('siswa.dashboard');
     }
 
-    public function index()
+    public function index(Request $request)
     {
-        $transaksis = Transaksi::with(['category', 'feedback'])->where('user_id', Auth::id())->latest()->get();
+        $categories = Category::all();
 
-        return view('siswa.transaksi.index', compact('transaksis'));
+        $transaksis = Transaksi::with(['category', 'feedback'])->where('user_id', Auth::id())
+        ->when($request->filled('search'), function ($query) use ($request) {
+            $search = $request->search;
+
+            $query->where(function($que) use ($search) {
+                $que->where('transaction', 'like', "%{$search}%")
+                ->orWhere('desc',  'like', "%{$search}%")
+                ->orWhereHas('category', function($catQue) use ($search) {
+                    $catQue->where('nama',  'like', "%{$search}%");
+                });
+            });
+        })
+        ->when($request->filled('status'), function ($query) use ($request) {
+            $query->where('status', $request->status);
+        })
+        ->when($request->filled('category_id'), function ($query) use ($request) {
+            $query->where('category_id', $request->category_id);
+        })
+        ->latest()->get();
+
+        return view('siswa.transaksi.index', compact('transaksis', 'categories'));
     }
 
     public function create()
